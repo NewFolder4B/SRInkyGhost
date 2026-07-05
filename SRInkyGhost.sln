@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SRInkyGhost.Core", "SRInkyGhost.Core\SRInkyGhost.Core.csproj", "{339516C4-6AC6-4C76-B556-6799EEE3FD8B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SRInkyGhost.DAL", "SRInkyGhost.DAL\SRInkyGhost.DAL.csproj", "{0D103BF8-41CD-4C1C-B4E8-E5B24F6BD8B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SRInkyGhost.BLL", "SRInkyGhost.BLL\SRInkyGhost.BLL.csproj", "{EBA06B8D-13ED-4189-9A22-7DFDD1BEDF5D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SRInkyGhost.API", "SRInkyGhost.API\SRInkyGhost.API.csproj", "{005A60B2-784B-47DD-A5AE-2E0723865C86}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		.env = .env
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{339516C4-6AC6-4C76-B556-6799EEE3FD8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{339516C4-6AC6-4C76-B556-6799EEE3FD8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{339516C4-6AC6-4C76-B556-6799EEE3FD8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{339516C4-6AC6-4C76-B556-6799EEE3FD8B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0D103BF8-41CD-4C1C-B4E8-E5B24F6BD8B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D103BF8-41CD-4C1C-B4E8-E5B24F6BD8B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D103BF8-41CD-4C1C-B4E8-E5B24F6BD8B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D103BF8-41CD-4C1C-B4E8-E5B24F6BD8B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBA06B8D-13ED-4189-9A22-7DFDD1BEDF5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBA06B8D-13ED-4189-9A22-7DFDD1BEDF5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBA06B8D-13ED-4189-9A22-7DFDD1BEDF5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBA06B8D-13ED-4189-9A22-7DFDD1BEDF5D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{005A60B2-784B-47DD-A5AE-2E0723865C86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{005A60B2-784B-47DD-A5AE-2E0723865C86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{005A60B2-784B-47DD-A5AE-2E0723865C86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{005A60B2-784B-47DD-A5AE-2E0723865C86}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1DE88790-2440-4016-B087-4C716AC51C52}
+	EndGlobalSection
+EndGlobal
