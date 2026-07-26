@@ -6,7 +6,7 @@ namespace SRInkyGhost.Core.Entities.Items
 	public class Item : BaseEntity
 	{
 		public string Name { get; set; }
-		public Guid ParentId { get; set; }
+		public Guid ContainerId { get; set; }
 		public Guid ItemTypeId { get; set; }
 		public ICollection<ItemTags>? ItemTags { get; set; }
 		public string? MetaData { get; set; }

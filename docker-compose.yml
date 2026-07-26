@@ -12,7 +12,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U inkyghost_admin -d InkyGhostDb"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGERS_USER} -d ${POSTGERS_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -30,7 +30,15 @@ services:
       - "8081:8081"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
       - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=${POSTGERS_DB};Username=${POSTGERS_USER};Password=${POSTGERS_PASSWORD}
-
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=${POSTGERS_PASSWORD}
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+      - JWT_KEY=${JWT_KEY}
+      - JWT_ISSUER=${JWT_ISSUER}
+      - JWT_AUDIENCE=${JWT_AUDIENCE}
+    volumes:
+      - ${USERPROFILE}/.aspnet/https:/https:ro
 volumes:
   postgres_data:

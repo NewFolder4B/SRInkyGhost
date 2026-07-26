@@ -126,7 +126,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 
 
 		#endregion
-
+		//------------------| Restore |------------------\\
 		#region Restore
 
 		/// <summary>
@@ -140,7 +140,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 		/// <summary>
 		/// Restore the specific soft-deleted record on the repository 
 		/// </summary>
-		/// <param name="id">Identifier of the specific entity</param>
+		/// <param name="id">Gets an object of the specific entity</param>
 		/// <param name="token">Token to signal if the operation should be cancelled.</param>
 		/// <returns>An <see cref="OperationResult{T}"/> containing the entity, operation status, any encountered exception</returns>
 		Task<OperationResult<T>> RestoreAsync(T entity, CancellationToken token);
@@ -150,7 +150,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 		/// </summary>
 		/// <param name="predicate">Expression to filter the condition</param>
 		/// <param name="token">Token to signal if the operation should be cancelled.</param>
-		/// <returns></returns>
+		/// <returns>An <see cref="OperationResult{T}"/> containing the entity, operation status, any encountered exception</returns>
 		Task<OperationResult<T>> RestoreManyAsync(Expression<Func<T, bool>> predicate, CancellationToken token);
 		#endregion
 	}

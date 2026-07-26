@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BCrypt.Net;
+using Microsoft.EntityFrameworkCore;
 using SRInkyGhost.Core.Entities;
 using SRInkyGhost.Core.Entities.Containers;
 using SRInkyGhost.Core.Entities.Items;
@@ -61,7 +62,7 @@ namespace SRInkyGhost.DAL.DbContexts
 				container.Property(x => x.DeletedAt).HasColumnType("timestamptz");
 				container.Property(c => c.Name).IsRequired().HasMaxLength(50);
 				container.Property(c => c.Metadata).HasColumnType("jsonb");
-				container.HasMany(c => c.Items).WithOne(item => item.Container).HasForeignKey(item => item.ParentId).OnDelete(DeleteBehavior.Restrict);
+				container.HasMany(c => c.Items).WithOne(item => item.Container).HasForeignKey(item => item.ContainerId).OnDelete(DeleteBehavior.Restrict);
 				container.HasMany(c => c.Children).WithOne(c => c.Parent).HasForeignKey(c => c.ParentId).OnDelete(DeleteBehavior.Restrict);
 				container.HasMany(c => c.Tags).WithOne(ct => ct.Container).HasForeignKey(ct => ct.ContainerId).OnDelete(DeleteBehavior.Cascade);
 				container.HasOne(c => c.Type).WithMany(ct => ct.Containers).HasForeignKey(c => c.TypeId).OnDelete(DeleteBehavior.Restrict);
@@ -136,16 +137,48 @@ namespace SRInkyGhost.DAL.DbContexts
 			//------------------| Item |------------------\\
 
 			//------------------| Tag |------------------\\
+			#region Tag
 			builder.Entity<Tag>(tag =>
 			{
 				tag.HasKey(t => t.Id);
+				tag.HasIndex(t => t.Name).IsUnique();
+				tag.Property(t => t.Name).HasMaxLength(50);
 				tag.Property(x => x.DateCreate).HasColumnType("timestamptz");
 				tag.Property(x => x.DateUpdate).HasColumnType("timestamptz");
 				tag.Property(x => x.DeletedAt).HasColumnType("timestamptz");
 
 				tag.HasMany(t => t.Items).WithOne(it => it.Tag).HasForeignKey(t => t.TagId).OnDelete(DeleteBehavior.Cascade);
 			});
+			#endregion
 			//------------------| Tag |------------------\\
+
+			builder.Entity<Role>().HasData(
+			new Role
+			{
+				Id = Guid.Parse("22222222-2222-2222-2222-222222222222"),
+				Name = "Admin",
+				Description = "Administrator role with full access",
+			},
+			new Role
+			{
+				Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+				Name = "Standard User",
+				Description = "Regular user role with limited access",
+			},
+			new Role
+			{
+				Id = Guid.Parse("33333333-3333-3333-3333-333333333333"),
+				Name = "Guest",
+				Description = "Guest role with minimal access",
+			});
+
+			builder.Entity<User>().HasData(
+			new User
+			{
+				Username = "Administrator",
+				Password = "$2a$12$fVzhaUOGH1OISVr4E15LyeXEW5qd/Mnt8FIBLls7eFaXbLiwP.GIe",
+				RoleID = Guid.Parse("22222222-2222-2222-2222-222222222222")
+			});
 		}
 	}
 }

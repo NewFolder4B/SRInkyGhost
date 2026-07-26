@@ -34,6 +34,7 @@
 			DataList = dataList;
 			Code = code;
 			ExecutionTime = DateTime.UtcNow;
+
 		}
 		public OperationResult(bool success, string message, Exception ex, OperationCode? code = null)
 		{
@@ -42,6 +43,16 @@
 			Exception = ex;
 			Code = code;
 			ExecutionTime = DateTime.UtcNow;
+
 		}
+		//public OperationResult(bool success, string message, Exception ex, OperationCode? code = null)
+		//{
+		//	Success = success;
+		//	Message = message;
+		//	Exception = ex;
+		//	Code = code;
+		//	ExecutionTime = DateTime.UtcNow;
+
+		//}
 	}
 }
