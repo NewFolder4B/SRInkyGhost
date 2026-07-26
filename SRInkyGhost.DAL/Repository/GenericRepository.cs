@@ -378,7 +378,6 @@ namespace SRInkyGhost.DAL.Repository
 					result.Message = "Failed to soft-delete entity";
 
 				}
-				result.Code = OperationCode.DeleteFailed;
 				result.Data = entity;
 				return result;
 			}
