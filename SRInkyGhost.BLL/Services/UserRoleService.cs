@@ -1,4 +1,5 @@
 ﻿using SRInkyGhost.Core.Common.Results;
+using SRInkyGhost.Core.DTOs.UserDTOs;
 using SRInkyGhost.Core.Entities.UserEntities;
 using SRInkyGhost.Core.Interfaces.Services;
 using SRInkyGhost.DAL.UnitOfWork;
@@ -10,47 +11,103 @@ using System.Threading.Tasks;
 
 namespace SRInkyGhost.BLL.Services
 {
-	public class UserRoleService : IUserService
+	public class UserRoleService : IUserRoleService
 	{
 
 		private readonly IUnitOfWork _unitOfWork;
 
-		UserRoleService(IUnitOfWork unitOfWork)
+		public UserRoleService(IUnitOfWork unitOfWork)
 		{
-		_unitOfWork = unitOfWork;
+			_unitOfWork = unitOfWork;
 		}
+
+		#region Show All The Roles
+
+
+		public async Task<OperationResult<Role>> RoleFinder(string name, CancellationToken token)
+		{
+			OperationResult<Role> _catch = await _unitOfWork.genericRepository<Role>().SelectAll(false, r => r.Name.Equals(name), token);
+			var role = _catch.DataList?.FirstOrDefault();
+			if (role is not null)
+				return new OperationResult<Role>()
+				{
+					Code = OperationCode.SelectSuccess,
+					Data = role,
+					Success = true,
+					Message = "Role has found"
+				};
+			else
+				return new OperationResult<Role>()
+				{
+					Code = OperationCode.SelectFailed,
+					Success = false,
+					Message = "Couldn't find the role"
+				};
+		}
+
+		public async Task<OperationResult<Role>> RoleFinder(Guid id, CancellationToken token)
+		{
+			OperationResult<Role> _catch = await _unitOfWork.genericRepository<Role>().SelectAll(false, r => r.Id.Equals(id), token);
+			var role = _catch.DataList?.FirstOrDefault();
+			if (role is not null)
+				return new OperationResult<Role>()
+				{
+					Code = OperationCode.SelectSuccess,
+					Data = role,
+					Success = true,
+					Message = "Role has found"
+				};
+			else
+				return new OperationResult<Role>()
+				{
+					Code = OperationCode.SelectFailed,
+					Success = false,
+					Message = "Couldn't find the role"
+				};
+		}
+
+
+		public Task<OperationResult<Role>> ShowAllTheRoles(CancellationToken token)
+		{
+			throw new NotImplementedException();
+		}
+
+		#endregion
+
+		#region Add Role
+
+		public Task<OperationResult<Role>> AddRole(RoleDTO role, CancellationToken token)
+		{
+			throw new NotImplementedException();
+		}
+
+		#endregion
+
+		#region Edit Role Information
+
+		public Task<OperationResult<Role>> EditRoleInformation(RoleDTO role, CancellationToken token)
+		{
+			throw new NotImplementedException();
+		}
+
+		#endregion
+
+		#region Remove Role
+
+		public Task<OperationResult<Role>> RemoveRole(RoleDTO role, CancellationToken token)
+		{
+			throw new NotImplementedException();
+		}
+
+		public Task<OperationResult<Role>> RemoveRole(Guid id, CancellationToken token)
+		{
+			throw new NotImplementedException();
+		}
+
+		#endregion
+
 
 		//------------------| User Role DataSheet |------------------\\
 
-		// Never user this variable any where.
-
-		private readonly List<Role> _DefaultRoles = new List<Role>
-		{
-			new Role { Name = "Admin", Description = "Administrator role with full access" },
-			new Role { Name = "User", Description = "Regular user role with limited access" },
-			new Role { Name = "Guest", Description = "Guest role with minimal access" }
-		};
-
-		//------------------| User Role DataSheet |------------------\\
-
-		public Task<OperationResult<Role>> AddRole()
-		{
-			// find abo
-		}
-
-		public Task<OperationResult<Role>> ChangeRole()
-		{
-			throw new NotImplementedException();
-		}
-
-		public Task<OperationResult<Role>> EditRoleInformation()
-		{
-			throw new NotImplementedException();
-		}
-
-		public Task<OperationResult<Role>> RemoveRole()
-		{
-			throw new NotImplementedException();
-		}
 	}
 }

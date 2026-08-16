@@ -27,10 +27,12 @@ namespace SRInkyGhost.BLL.Services
 		#region Constructor
 		private readonly IUnitOfWork _unitOfWork;
 		private readonly IConfiguration _configuration;
-		public UserService(IUnitOfWork unitOfWork, IConfiguration configuration)
+		private readonly IUserRoleService _userRoleService;
+		public UserService(IUnitOfWork unitOfWork, IConfiguration configuration, IUserRoleService userRoleService)
 		{
 			_unitOfWork = unitOfWork;
 			_configuration = configuration;
+			_userRoleService = userRoleService;
 		}
 
 		#endregion
@@ -586,26 +588,7 @@ namespace SRInkyGhost.BLL.Services
 					}
 					else
 					{
-						var claims = new[] {
-							new Claim(ClaimTypes.NameIdentifier , user.Id.ToString()),
-							new Claim(ClaimTypes.Name , user.Username),
-						};
-
-						var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT_KEY"]));
-
-						var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-						var tokenObject = new JwtSecurityToken(
-							issuer: _configuration["JWT_ISSUER"],
-							audience: _configuration["JWT_AUDIENCE"],
-							claims: claims,
-							expires: DateTime.UtcNow.AddHours(2),
-							signingCredentials: creds);
-
-						string token = new JwtSecurityTokenHandler().WriteToken(tokenObject);
-						dataResult = new OperationResult<User>(true, "Login successfully!");
-						result.Result = dataResult;
-						result.Token = token;
+						result = await JWTTokenGenerator(user.Id, user.Username);
 					}
 
 				}
@@ -620,6 +603,68 @@ namespace SRInkyGhost.BLL.Services
 				dataResult = new OperationResult<User>(false, "Username or password are empty.");
 				result.Result = dataResult;
 			}
+			return result;
+		}
+
+		#endregion
+
+		#region SIGN UP
+		public async Task<AuthenticationResult> RegisterUserAsync(LoginAndSignInRequest registerRequest, CancellationToken token)
+		{
+			AuthenticationResult result = new AuthenticationResult();
+			OperationResult<User> dataResult = new OperationResult<User>();
+
+			if (registerRequest.Username is not null && registerRequest.Password is not null)
+			{
+				bool userTakenBefore = false;
+
+				var userFinder = await _unitOfWork.genericRepository<User>().SelectAll(false, u => u.Username == registerRequest.Username, token);
+				if (userFinder.DataList.FirstOrDefault() is not null)
+					userTakenBefore = true;
+				if (userTakenBefore)
+					dataResult = new OperationResult<User>(false, "Username has already taken");
+				result.Result = dataResult;
+
+				if (!userTakenBefore)
+				{
+					OperationResult<Role> role = await _userRoleService.RoleFinder(Guid.Parse("11111111-1111-1111-1111-111111111111"), token);
+
+					if (role.Data != null)
+					{
+						User user = new User()
+						{
+							Username = registerRequest.Username,
+							Password = BCrypt.Net.BCrypt.HashPassword(registerRequest.Password),
+							Role = role.Data,
+						};
+
+						var whatTheResult = await _unitOfWork.genericRepository<User>().InsertAsync(user, token);
+						if (whatTheResult.Success == true)
+						{
+							result = await JWTTokenGenerator(user.Id, user.Username);
+						}
+						else
+						{
+							result.Result = new OperationResult<User> { Success = false , Message = "Something went wrong." };
+							return result;
+						}
+					}
+					else
+					{
+						dataResult = new OperationResult<User>(false, "Role did not find");
+						result.Result = dataResult;
+					}
+
+				}
+
+			}
+			else
+			{
+				dataResult = new OperationResult<User>(false, "empty username or password.");
+				result.Result = dataResult;
+
+			}
+
 			return result;
 		}
 
@@ -643,51 +688,49 @@ namespace SRInkyGhost.BLL.Services
 
 		#endregion
 
-		#region SIGN UP
-		public async Task<AuthenticationResult> RegisterUserAsync(LoginAndSignInRequest registerRequest, CancellationToken token)
+
+		#region Change Role
+
+		public async Task<OperationResult<User>> ChangeRole(Guid roleId, Guid userId)
 		{
-			AuthenticationResult result = new AuthenticationResult();
-			OperationResult<User> dataResult;
+			OperationResult<User> result = new OperationResult<User>();
 
-			if (registerRequest.Username is not null || registerRequest.Password is not null)
-			{
-				bool userTakenBefore = false;
-
-				var userFinder = await _unitOfWork.genericRepository<User>().SelectAll(false, u => u.Username == registerRequest.Username, token);
-				if (userFinder.DataList.FirstOrDefault() is not null)
-					userTakenBefore = true;
-				if (userTakenBefore)
-					dataResult = new OperationResult<User>(false, "Username has already taken");
-
-				if (!userTakenBefore)
-				{
-					Role role = new Role() {					
-						Name = "Standard user",
-						Description =""
-					};
-
-					User user = new User()
-					{
-						Username = registerRequest.Username,
-						Password = BCrypt.Net.BCrypt.HashPassword(registerRequest.Password)
-					};
-
-				 var whatTheResult = await _unitOfWork.genericRepository<User>().InsertAsync(user , token);
-
-				}
-
-			}
-			else
-			{
-				dataResult = new OperationResult<User>(false, "empty username or password.");
-			}
+			// soon...
 
 			return result;
 		}
 
 		#endregion
 
-		#region 
+
+		#region JWT Token Generator
+
+		private async Task<AuthenticationResult> JWTTokenGenerator(Guid userId, string userName)
+		{
+			AuthenticationResult result = new AuthenticationResult();
+			var claims = new[] {
+							new Claim(ClaimTypes.NameIdentifier , userId.ToString()),
+							new Claim(ClaimTypes.Name ,userName),
+						};
+
+			var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT_KEY"]));
+
+			var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+			var tokenObject = new JwtSecurityToken(
+				issuer: _configuration["JWT_ISSUER"],
+				audience: _configuration["JWT_AUDIENCE"],
+				claims: claims,
+				expires: DateTime.UtcNow.AddHours(2),
+				signingCredentials: creds);
+
+			string token = new JwtSecurityTokenHandler().WriteToken(tokenObject);
+			var dataResult = new OperationResult<User>(true, "Login successfully!");
+			result.Result = dataResult;
+			result.Token = token;
+			return result;
+		}
+
 		#endregion
 
 		#region

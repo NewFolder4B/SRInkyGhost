@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SRInkyGhost.Core.DTOs.UserDTOs
 {
-	public class AddNewRole
+	public class RoleDTO
 	{
 
 		public string Name { get; set; }
