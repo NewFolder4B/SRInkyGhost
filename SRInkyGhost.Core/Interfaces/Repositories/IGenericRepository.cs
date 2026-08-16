@@ -5,11 +5,11 @@ using System.Linq.Expressions;
 namespace SRInkyGhost.Core.Interfaces.Repositories
 {
 	/// <summary>
-	/// Defines a generic repository interface for SQL-based data operations.
-	/// Select(2 types) - 
-	/// Insert(2 types) - 
-	/// Update(2 types) - 
-	/// Delete(4 types)
+	/// Defines a generic repository interface for SQL-based data operations.<br/>
+	///		-> Select(2 types)<br/>
+	///		-> Insert(2 types)<br/>
+	///		-> Update(2 types)<br/>
+	///		-> Delete(4 types)
 	/// </summary>
 	/// <typeparam name="T"> An inheritance of <see cref="BaseEntity"/>, EFCore Entities e.g (User - Posts - Roles ...)</typeparam>
 	public interface IGenericRepository<T> where T : BaseEntity
@@ -18,7 +18,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 		#region Select
 
 		/// <summary>
-		/// Returns all entities. Filters entities if a predicate is provided.
+		/// Returns all entities. Filters entities if a predicate is provided.<br/>
 		/// Includes soft-deleted entities if isSoftDelete is true.
 		/// </summary>
 		/// <param name="onlySoftDeleted">Indicates whether soft-deleted entities should be included.</param>
@@ -30,7 +30,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 		public Task<OperationResult<T>> SelectAll(bool onlySoftDeleted, Expression<Func<T, bool>>? predicate, CancellationToken cancellationToken);
 
 		/// <summary>
-		/// Returns specific entity by it's unique identifier
+		/// Returns specific entity by it's unique identifier.
 		/// </summary>
 		/// <param name="onlySoftDeleted">Include entity if it is soft deleted</param>
 		/// <param name="id">Unique Identifier that every record has</param>
@@ -130,7 +130,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 		#region Restore
 
 		/// <summary>
-		/// Restore the specific soft-deleted record on the repository 
+		/// Restore the specific soft-deleted record on the repository.
 		/// </summary>
 		/// <param name="id">Identifier of the specific entity</param>
 		/// <param name="token">Token to signal if the operation should be cancelled.</param>
@@ -138,7 +138,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 		Task<OperationResult<T>> RestoreAsync(Guid id, CancellationToken token);
 
 		/// <summary>
-		/// Restore the specific soft-deleted record on the repository 
+		/// Restore the specific soft-deleted record on the repository.
 		/// </summary>
 		/// <param name="id">Gets an object of the specific entity</param>
 		/// <param name="token">Token to signal if the operation should be cancelled.</param>
@@ -146,7 +146,7 @@ namespace SRInkyGhost.Core.Interfaces.Repositories
 		Task<OperationResult<T>> RestoreAsync(T entity, CancellationToken token);
 
 		/// <summary>
-		/// Restore the soft-deleted records on the repository 
+		/// Restore the soft-deleted records on the repository.
 		/// </summary>
 		/// <param name="predicate">Expression to filter the condition</param>
 		/// <param name="token">Token to signal if the operation should be cancelled.</param>

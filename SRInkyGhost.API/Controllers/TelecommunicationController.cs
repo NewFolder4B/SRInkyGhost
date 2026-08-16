@@ -57,5 +57,28 @@ namespace SRInkyGhost.API.Controllers
 				return Ok(new { message = result.Result.Message });
 			}
 		}
+		[HttpPost("signup")]
+		public async Task<IActionResult> SignUp([FromBody] LoginAndSignInRequest request)
+		{
+
+			AuthenticationResult result = await _userService.LoginUserAsync(request, CancellationToken.None);
+
+			if (!result.Result.Success)
+			{
+				return Unauthorized(new { message = result.Result.Message });
+			}
+			else
+			{
+				Response.Cookies.Append("jwt", result.Token, new CookieOptions
+				{
+					HttpOnly = true,
+					Secure = true,
+					SameSite = SameSiteMode.Strict,
+					Expires = DateTimeOffset.UtcNow.AddHours(2)
+
+				});
+				return Ok(new { message = result.Result.Message });
+			}
+		}
 	}
 }

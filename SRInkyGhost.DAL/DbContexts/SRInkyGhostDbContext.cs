@@ -158,26 +158,40 @@ namespace SRInkyGhost.DAL.DbContexts
 				Id = Guid.Parse("22222222-2222-2222-2222-222222222222"),
 				Name = "Admin",
 				Description = "Administrator role with full access",
+				DateCreate = new DateTime(2026, 7, 28, 0, 0, 0, DateTimeKind.Utc)
+
+			},
+			new Role
+			{
+				Id = Guid.Parse("99999999-9999-9999-9999-999999999999"),
+				Name = "Root",
+				Description = "Root role with system access",
+				DateCreate = new DateTime(2026, 7, 28, 0, 0, 0, DateTimeKind.Utc)
+
 			},
 			new Role
 			{
 				Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
 				Name = "Standard User",
 				Description = "Regular user role with limited access",
+				DateCreate = new DateTime(2026, 7, 28, 0, 0, 0, DateTimeKind.Utc)
 			},
 			new Role
 			{
 				Id = Guid.Parse("33333333-3333-3333-3333-333333333333"),
 				Name = "Guest",
 				Description = "Guest role with minimal access",
+				DateCreate = new DateTime(2026, 7, 28, 0, 0, 0, DateTimeKind.Utc)
 			});
 
 			builder.Entity<User>().HasData(
 			new User
 			{
+				Id = Guid.Parse("44444444-4444-4444-4444-444444444444"),
 				Username = "Administrator",
 				Password = "$2a$12$fVzhaUOGH1OISVr4E15LyeXEW5qd/Mnt8FIBLls7eFaXbLiwP.GIe",
-				RoleID = Guid.Parse("22222222-2222-2222-2222-222222222222")
+				RoleID = Guid.Parse("22222222-2222-2222-2222-222222222222"),
+				DateCreate = new DateTime(2026, 7, 28, 0, 0, 0, DateTimeKind.Utc)
 			});
 		}
 	}
