@@ -106,7 +106,7 @@ namespace SRInkyGhost.Core.Interfaces.Services
 		/// <param name="userId">Target user's Id.</param>
 		/// <param name="userName">Target user's username.</param>
 		/// <returns>An <see cref="AuthenticationResult"/>, including data and JWT Token be used to demonstrate logs and carrying generated JWT token which had been requested from any of containing class methods.</returns>
-		private Task<AuthenticationResult> JWTTokenGenerator(Guid? userId, string? userName);
+		Task<AuthenticationResult> JWTTokenGenerator(Guid userId, string userName);
 
 		#endregion
 		//------------------| Services and logic |------------------\\

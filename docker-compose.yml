@@ -9,6 +9,13 @@ services:
       POSTGRES_PASSWORD: ${POSTGERS_PASSWORD}
     ports:
       - "5432:5432"
+  valkey:
+    image: valkey/valkey:9.1.1
+    command: valkey-server --requirepass ${VALKEY_PASSWORD}
+    container_name: srinkyghost-valkey
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
