@@ -8,6 +8,7 @@ using SRInkyGhost.Core.Interfaces.Services;
 using SRInkyGhost.DAL.DbContexts;
 using SRInkyGhost.DAL.Repository;
 using SRInkyGhost.DAL.UnitOfWork;
+using StackExchange.Redis;
 using System.Text;
 
 namespace SRInkyGhost.API
@@ -26,6 +27,8 @@ namespace SRInkyGhost.API
 			builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 			builder.Services.AddScoped<IUserService, UserService>();
 			builder.Services.AddScoped(typeof(IUnitOfWork), typeof(UnitOfWork));
+			builder.Services.AddSingleton<IConnectionMultiplexer>(
+				ConnectionMultiplexer.Connect("localhost:6379"));
 
 			builder.Services.AddDbContext<SRInkyGhostDbContext>(options =>
 				options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));

@@ -588,7 +588,7 @@ namespace SRInkyGhost.BLL.Services
 					}
 					else
 					{
-						result = await JWTTokenGenerator(user.Id, user.Username);
+						result = JWTTokenGenerator(user.Id, user.Username);
 					}
 
 				}
@@ -641,11 +641,11 @@ namespace SRInkyGhost.BLL.Services
 						var whatTheResult = await _unitOfWork.genericRepository<User>().InsertAsync(user, token);
 						if (whatTheResult.Success == true)
 						{
-							result = await JWTTokenGenerator(user.Id, user.Username);
+							result = JWTTokenGenerator(user.Id, user.Username);
 						}
 						else
 						{
-							result.Result = new OperationResult<User> { Success = false , Message = "Something went wrong." };
+							result.Result = new OperationResult<User> { Success = false, Message = "Something went wrong." };
 							return result;
 						}
 					}
@@ -705,7 +705,13 @@ namespace SRInkyGhost.BLL.Services
 
 		#region JWT Token Generator
 
-		private async Task<AuthenticationResult> JWTTokenGenerator(Guid userId, string userName)
+		/// <summary>
+		/// JWT Tokens are being generated here.
+		/// </summary>
+		/// <param name="userId">Target user's Id.</param>
+		/// <param name="userName">Target user's username.</param>
+		/// <returns>An <see cref="AuthenticationResult"/>, including data and JWT Token be used to demonstrate logs and carrying generated JWT token which had been requested from any of containing class methods.</returns>
+		AuthenticationResult JWTTokenGenerator(Guid userId, string userName)
 		{
 			AuthenticationResult result = new AuthenticationResult();
 			var claims = new[] {
@@ -730,7 +736,6 @@ namespace SRInkyGhost.BLL.Services
 			result.Token = token;
 			return result;
 		}
-
 		#endregion
 
 		#region

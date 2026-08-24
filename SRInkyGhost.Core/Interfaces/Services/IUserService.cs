@@ -98,17 +98,17 @@ namespace SRInkyGhost.Core.Interfaces.Services
 
 		#endregion
 
-		#region JWT Token Generator
+		//#region JWT Token Generator
 
-		/// <summary>
-		/// JWT Tokens are being generated here.
-		/// </summary>
-		/// <param name="userId">Target user's Id.</param>
-		/// <param name="userName">Target user's username.</param>
-		/// <returns>An <see cref="AuthenticationResult"/>, including data and JWT Token be used to demonstrate logs and carrying generated JWT token which had been requested from any of containing class methods.</returns>
-		Task<AuthenticationResult> JWTTokenGenerator(Guid userId, string userName);
+		///// <summary>
+		///// JWT Tokens are being generated here.
+		///// </summary>
+		///// <param name="userId">Target user's Id.</param>
+		///// <param name="userName">Target user's username.</param>
+		///// <returns>An <see cref="AuthenticationResult"/>, including data and JWT Token be used to demonstrate logs and carrying generated JWT token which had been requested from any of containing class methods.</returns>
+		//public AuthenticationResult JWTTokenGenerator(Guid userId, string userName);
 
-		#endregion
+		//#endregion
 		//------------------| Services and logic |------------------\\
 
 	}
