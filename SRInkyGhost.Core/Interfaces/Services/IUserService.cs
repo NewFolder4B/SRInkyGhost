@@ -60,29 +60,29 @@ namespace SRInkyGhost.Core.Interfaces.Services
 
 		#region LogOut
 
-		/// <summary>
-		/// Logs the use out of web app.
-		/// </summary>
-		/// <param name="userId">Using id for finding user object.</param>
-		/// <param name="cancellationToken">Token to signal if the operation should be cancelled.</param>
-		/// <returns>An <see cref="AuthenticationResult"/>, including data, JWT and useful logs for exception handling.</returns>
-		public Task<AuthenticationResult> LogOutAsync(Guid userId, CancellationToken cancellationToken);
+		///// <summary>
+		///// Logs the use out of web app.
+		///// </summary>
+		///// <param name="userId">Using id for finding user object.</param>
+		///// <param name="cancellationToken">Token to signal if the operation should be cancelled.</param>
+		///// <returns>An <see cref="AuthenticationResult"/>, including data, JWT and useful logs for exception handling.</returns>
+		//public Task<AuthenticationResult> LogOutAsync(Guid userId, CancellationToken cancellationToken);
+
+		///// <summary>
+		///// Logs the use out of web app. 
+		///// </summary>
+		///// <param name="username">Using username for finding user object.</param>
+		///// <param name="cancellationToken">Token to signal if the operation should be cancelled.</param>
+		///// <returns>An <see cref="AuthenticationResult"/>, including data, JWT and logs for exception handling.</returns>
+		//public Task<AuthenticationResult> LogOutAsync(string username, CancellationToken cancellationToken);
 
 		/// <summary>
 		/// Logs the use out of web app. 
 		/// </summary>
-		/// <param name="username">Using username for finding user object.</param>
-		/// <param name="cancellationToken">Token to signal if the operation should be cancelled.</param>
-		/// <returns>An <see cref="AuthenticationResult"/>, including data, JWT and logs for exception handling.</returns>
-		public Task<AuthenticationResult> LogOutAsync(string username, CancellationToken cancellationToken);
-
-		/// <summary>
-		/// Logs the use out of web app. 
-		/// </summary>
-		/// <param name="user">Using user object itself.</param>
+		/// <param name="token">User's JWT Token.</param>
 		/// <param name="cancellationToken">Token to signal if the operation should be cancelled.</param>
 		/// <returns>An <see cref="AuthenticationResult"/>, including data, JWT and useful logs for exception handling.</returns>
-		public Task<AuthenticationResult> LogOutAsync(User user, CancellationToken cancellationToken);
+		public Task<AuthenticationResult> LogOutAsync(string token, CancellationToken cancellationToken);
 
 		#endregion
 

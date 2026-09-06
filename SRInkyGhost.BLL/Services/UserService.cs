@@ -28,11 +28,13 @@ namespace SRInkyGhost.BLL.Services
 		private readonly IUnitOfWork _unitOfWork;
 		private readonly IConfiguration _configuration;
 		private readonly IUserRoleService _userRoleService;
-		public UserService(IUnitOfWork unitOfWork, IConfiguration configuration, IUserRoleService userRoleService)
+		private readonly ITokenBlacklistService _tokenBlacklistService;
+		public UserService(IUnitOfWork unitOfWork, IConfiguration configuration, IUserRoleService userRoleService, ITokenBlacklistService tokenBlacklistService)
 		{
 			_unitOfWork = unitOfWork;
 			_configuration = configuration;
 			_userRoleService = userRoleService;
+			_tokenBlacklistService = tokenBlacklistService;
 		}
 
 		#endregion
@@ -520,9 +522,9 @@ namespace SRInkyGhost.BLL.Services
 				extractResult.Success = true;
 				extractResult.Data = result.Data;
 				extractResult.Code = result.Code;
-				extractResult.Message = $"All data has {(result.Code == OperationCode.HardDeleteManySuccess ? "hard" : "soft")}deleted successfully";
+				extractResult.Message = "Data restored successfully";
 			}
-			if (result.Code == OperationCode.HardDeleteManyNullArgument || result.Code == OperationCode.SoftDeleteNullArgument)
+			if (result.Code == OperationCode.RestoreNullArgument)
 			{
 				extractResult.Success = false;
 				extractResult.Data = result.Data;
@@ -536,7 +538,7 @@ namespace SRInkyGhost.BLL.Services
 				extractResult.Code = result.Code;
 				extractResult.Message = "Canceled";
 			}
-			if (result.Code == OperationCode.HardDeleteManyFailed || result.Code == OperationCode.SoftDeleteFailed)
+			if (result.Code == OperationCode.RestoreFailed)
 			{
 				extractResult.Success = false;
 				extractResult.DataList = result.DataList;
@@ -589,6 +591,7 @@ namespace SRInkyGhost.BLL.Services
 					else
 					{
 						result = JWTTokenGenerator(user.Id, user.Username);
+
 					}
 
 				}
@@ -671,19 +674,27 @@ namespace SRInkyGhost.BLL.Services
 		#endregion
 
 		#region LOG OUT
-		public Task<AuthenticationResult> LogOutAsync(Guid userId, CancellationToken cancellationToken)
-		{
-			throw new NotImplementedException();
-		}
+		//public Task<AuthenticationResult> LogOutAsync(Guid userId, CancellationToken cancellationToken)
+		//{
+		//	throw new NotImplementedException();
+		//}
 
-		public Task<AuthenticationResult> LogOutAsync(string username, CancellationToken cancellationToken)
-		{
-			throw new NotImplementedException();
-		}
+		//public Task<AuthenticationResult> LogOutAsync(string username, CancellationToken cancellationToken)
+		//{
+		//	throw new NotImplementedException();
+		//}
 
-		public Task<AuthenticationResult> LogOutAsync(User user, CancellationToken token)
+		public async Task<AuthenticationResult> LogOutAsync(string token, CancellationToken cancellationToken)
 		{
-			throw new NotImplementedException();
+			AuthenticationResult result = new AuthenticationResult();
+
+			var handler = new JwtSecurityTokenHandler();
+			var jwtToken = handler.ReadJwtToken(token);
+			string? jti = jwtToken.Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Jti)?.Value;
+			await _tokenBlacklistService.BlacklistTokenAsync(jti, TimeSpan.FromHours(2));
+			result.Result = new OperationResult<User>(true, "Logout successfully!");
+
+			return result;
 		}
 
 		#endregion
@@ -717,6 +728,7 @@ namespace SRInkyGhost.BLL.Services
 			var claims = new[] {
 							new Claim(ClaimTypes.NameIdentifier , userId.ToString()),
 							new Claim(ClaimTypes.Name ,userName),
+							new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
 						};
 
 			var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT_KEY"]));
